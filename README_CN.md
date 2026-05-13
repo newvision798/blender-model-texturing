@@ -1,3 +1,5 @@
+[English](README.md) | **中文**
+
 # 🎨 Blender 模型自动贴图工具
 
 > 一个 AI Agent Skill，能够自动导入原始 3D 模型 (OBJ)，智能匹配 PNG 贴图到对应的模型部件，创建 PBR 材质，并输出可直接使用的 `.blend` 文件 —— 全程通过 Blender MCP 自动完成。

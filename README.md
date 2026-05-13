@@ -1,3 +1,5 @@
+**English** | [中文](README_CN.md)
+
 # 🎨 Blender Model Texturing
 
 > An AI agent skill that automatically imports raw 3D models (OBJ), intelligently matches PNG textures to model parts, creates PBR materials, and produces production-ready `.blend` files — all through Blender MCP.
