@@ -23,6 +23,10 @@
     "keywords": ["arma", "weapon", "sword", "lance", "武器", "剣"],
     "material_preset": "metallic_armor"
   },
+  "pants": {
+    "keywords": ["pantalon", "pants", "trousers", "裤子", "ズボン", "pantalones"],
+    "material_preset": "cloth"
+  },
   "accessory": {
     "keywords": ["accesorio", "accessory", "装饰", "飾り"],
     "material_preset": "metallic_armor"

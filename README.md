@@ -78,6 +78,7 @@ The skill uses filename keywords to identify texture types:
 | 👁️ Eyes | `eye`, `eyes`, `ojo`, `ojos`, `眼睛`, `目` |
 | 💇 Hair | `hair`, `pelo`, `cabello`, `头发`, `髪` |
 | 🧣 Cape | `cape`, `cloak`, `capa`, `披风`, `マント` |
+| 👖 Pants | `pants`, `pantalon`, `trousers`, `裤子`, `ズボン` |
 
 **Format**: `[CharacterName] [PartKeyword].png`
 

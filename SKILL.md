@@ -77,6 +77,20 @@ for f in sorted(os.listdir(folder)):
             bpy.ops.import_scene.obj(filepath=os.path.join(folder, f))
 ```
 
+2.5. **Recalculate normals** for all imported meshes (prevents black-face rendering from flipped normals):
+```python
+import bpy
+for obj in bpy.data.objects:
+    if obj.type == 'MESH':
+        bpy.context.view_layer.objects.active = obj
+        bpy.ops.object.mode_set(mode='EDIT')
+        bpy.ops.mesh.select_all(action='SELECT')
+        bpy.ops.mesh.normals_make_consistent(inside=False)
+        bpy.ops.object.mode_set(mode='OBJECT')
+```
+
+> ⚠️ **MANDATORY**: This step MUST be executed immediately after import. OBJ files frequently have inconsistent normals which cause mesh faces to render completely black in Material Preview mode.
+
 3. **Collect metadata** for each imported mesh object:
    - **Vertex count** (complexity indicator)
    - **Bounding box dimensions** (size indicator)
@@ -136,13 +150,30 @@ Read `resources/texture_keywords.json` from this skill's directory. For each tex
 | `ojo`, `ojos`, `eye`, `eyes`, `眼睛`, `目` | 👁️ Eyes |
 | `pelo`, `hair`, `头发`, `髪` | 💇 Hair |
 | `capa`, `cape`, `cloak`, `披风` | 🧣 Cape |
+| `pantalon`, `pants`, `trousers`, `裤子`, `ズボン` | 👖 Pants |
 
 #### Step 3.2: Match Character Prefix to Model Group
 
 - Map texture prefixes to model groups by finding the prefix that appears in multiple textures (e.g., `MU` appears in 3 textures → assign to Group A)
 - If multiple character groups exist, sort by spatial position (leftmost group = first prefix alphabetically, or by order of appearance)
 
-#### Step 3.3: Assign Textures to Models Within Each Group
+#### Step 3.3: Validate Texture Sizes
+
+Before assigning textures, check the resolution of each texture file:
+
+```python
+import bpy, os
+folder = r"<USER_FOLDER_PATH>"
+for f in os.listdir(folder):
+    if f.lower().endswith(('.png', '.jpg', '.jpeg')):
+        img = bpy.data.images.load(os.path.join(folder, f))
+        w, h = img.size
+        print(f"{f}: {w}x{h} {'⚠️ SMALL' if w < 512 or h < 512 else '✅ OK'}")
+```
+
+> ⚠️ **TEXTURE SIZE RULE**: Textures smaller than **512×512** are likely simple color fills (e.g., solid-color pants, belts). They MUST NOT be assigned to body/skin parts. If a small texture is the only option for a model, prefer assigning the **Body/CUERPO** texture as fallback instead.
+
+#### Step 3.4: Assign Textures to Models Within Each Group
 
 Use these heuristics **in priority order**:
 
@@ -150,11 +181,14 @@ Use these heuristics **in priority order**:
    - Armor textures → model with **most vertices** in the group (usually the largest, most detailed mesh)
    - Eyes textures → model with **fewest vertices** in the group (eyes are simple geometry)
    - Body textures → model with **medium vertices** (body/skin mesh)
+   - Pants textures → model with matching vertex count (small-medium, below body)
    - Remaining unmatched models → assign **Body** texture as fallback
 
 2. **Multi-assignment rule**: If a group has more models than textures, multiple models may share the same texture. Apply Body texture to unmatched models (they're likely hair, accessories, or sub-parts of the body).
 
-#### Step 3.4: Present Mapping for Confirmation
+3. **Small texture guard**: If a texture is < 512×512, it MUST only be assigned to the specific part it was designed for (identified by keyword). Never use a small texture as a fallback for unmatched models — always prefer the Body/CUERPO texture instead.
+
+#### Step 3.5: Present Mapping for Confirmation
 
 ```
 🧩 Proposed Texture Mapping
@@ -171,6 +205,9 @@ Group "TAURO" (金牛座):
   model_6 (1962v)  ← TAURO CUERPO.png   [🧍 Body]
   model_8 (194v)   ← TAURO CUERPO.png   [🧍 Body/Acc]
   model_7 (20v)    ← TAURO OJOS.png     [👁️ Eyes]
+
+Texture Size Warnings:
+  ⚠️ TAURO PANTALON.png (256x64) — small texture, restricted to pants-only assignment
 
 ✅ Proceed with this mapping? (or specify corrections)
 ```
@@ -337,10 +374,12 @@ If the user provides multiple character folders, process them one by one:
 |---------|----------|
 | Models import sideways/lying down | Apply `rotation_euler[0] = math.radians(90)` then `bpy.ops.object.transform_apply(rotation=True)` |
 | Textures appear black | Check image path exists, verify UV layers are present |
+| **Mesh faces render black (flipped normals)** | **Run `bpy.ops.mesh.normals_make_consistent(inside=False)` in Edit mode for each mesh. This is mandatory after OBJ import — see Phase 2 step 2.5** |
 | Scene too dark | Increase Sun energy, add Fill light, boost Exposure |
 | Alpha not working | Ensure `blend_method = 'HASHED'` and Alpha output is connected |
 | OBJ import fails with one API | Try both `bpy.ops.wm.obj_import()` and `bpy.ops.import_scene.obj()` |
 | No UV layers on mesh | Warn user — textures will not map correctly without UVs; suggest auto-UV unwrap |
+| **Small texture (< 512×512) on body parts** | **Never assign tiny textures (e.g., PANTALON 256×64) to body/skin models. Use Body/CUERPO texture as fallback — see Phase 3 step 3.3** |
 
 ## 📚 Reference
 
