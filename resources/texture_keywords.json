@@ -1,0 +1,30 @@
+{
+  "armor": {
+    "keywords": ["armadura", "armor", "armour", "鎧", "铠甲", "圣衣", "cloth", "gold_cloth"],
+    "material_preset": "metallic_armor"
+  },
+  "body": {
+    "keywords": ["cuerpo", "body", "skin", "身体", "肌肤", "corpo", "peau"],
+    "material_preset": "skin"
+  },
+  "eyes": {
+    "keywords": ["ojo", "ojos", "eye", "eyes", "目", "眼睛", "occhi", "yeux"],
+    "material_preset": "eyes"
+  },
+  "hair": {
+    "keywords": ["pelo", "hair", "cabello", "髪", "头发", "cheveux", "capelli"],
+    "material_preset": "hair"
+  },
+  "cape": {
+    "keywords": ["capa", "cape", "cloak", "mantle", "マント", "披风", "mantello"],
+    "material_preset": "cloth"
+  },
+  "weapon": {
+    "keywords": ["arma", "weapon", "sword", "lance", "武器", "剣"],
+    "material_preset": "metallic_armor"
+  },
+  "accessory": {
+    "keywords": ["accesorio", "accessory", "装饰", "飾り"],
+    "material_preset": "metallic_armor"
+  }
+}

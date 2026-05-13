@@ -1,0 +1,62 @@
+{
+  "metallic_armor": {
+    "description": "Gold/metallic armor (Saint Cloth, plate armor)",
+    "metallic": 1.0,
+    "roughness": 0.12,
+    "clearcoat": 0.3,
+    "clearcoat_roughness": 0.05,
+    "specular": 0.8,
+    "alpha_mode": null,
+    "subsurface": 0.0
+  },
+  "skin": {
+    "description": "Human skin / body",
+    "metallic": 0.0,
+    "roughness": 0.55,
+    "clearcoat": 0.0,
+    "clearcoat_roughness": 0.0,
+    "specular": 0.5,
+    "alpha_mode": null,
+    "subsurface": 0.1
+  },
+  "eyes": {
+    "description": "Eyes with transparency",
+    "metallic": 0.0,
+    "roughness": 0.3,
+    "clearcoat": 0.5,
+    "clearcoat_roughness": 0.02,
+    "specular": 0.6,
+    "alpha_mode": "HASHED",
+    "subsurface": 0.0
+  },
+  "hair": {
+    "description": "Hair with alpha transparency",
+    "metallic": 0.0,
+    "roughness": 0.45,
+    "clearcoat": 0.1,
+    "clearcoat_roughness": 0.1,
+    "specular": 0.4,
+    "alpha_mode": "HASHED",
+    "subsurface": 0.0
+  },
+  "cloth": {
+    "description": "Fabric / cape / cloth",
+    "metallic": 0.0,
+    "roughness": 0.70,
+    "clearcoat": 0.0,
+    "clearcoat_roughness": 0.0,
+    "specular": 0.3,
+    "alpha_mode": null,
+    "subsurface": 0.05
+  },
+  "default": {
+    "description": "Generic fallback material",
+    "metallic": 0.0,
+    "roughness": 0.5,
+    "clearcoat": 0.0,
+    "clearcoat_roughness": 0.0,
+    "specular": 0.5,
+    "alpha_mode": null,
+    "subsurface": 0.0
+  }
+}
